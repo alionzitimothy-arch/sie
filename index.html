@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emergency Health Help</title>
+<meta name="claude:search" content="A mobile-friendly emergency health website. It has one-tap call buttons, a find-nearest-hospital button, a share-my-location message, quick first aid steps for common emergencies, and a personal emergency contacts list. Similar to an emergency help or first aid guide page.">
+<style>
+:root{--bg:#fff7f5;--card:#fff;--text:#2a1a18;--muted:#6b5753;--red:#c62828;--redtxt:#fff;--line:#f0d4cf;--ok:#1b6e3c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1211;--card:#261a18;--text:#f6e9e6;--muted:#c4aaa5;--red:#e5484d;--redtxt:#fff;--line:#4a3330;--ok:#5fd08a}}
+:root[data-theme="dark"]{--bg:#1a1211;--card:#261a18;--text:#f6e9e6;--muted:#c4aaa5;--red:#e5484d;--redtxt:#fff;--line:#4a3330;--ok:#5fd08a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+h2{font-size:1.15rem;margin:28px 0 10px}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.92rem}
+.banner{background:var(--red);color:var(--redtxt);border-radius:14px;padding:14px 16px;font-weight:600}
+.call{display:block;width:100%;text-align:center;background:var(--red);color:var(--redtxt);text-decoration:none;font-size:1.6rem;font-weight:800;padding:22px 12px;border-radius:16px;margin:14px 0 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;text-align:center;border:2px solid var(--red);color:var(--red);background:var(--card);padding:14px 10px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--red);color:var(--redtxt)}
+.btn.wa{border-color:#1a9a4a;background:#1a9a4a;color:#fff;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+details.card{padding:0}
+summary{cursor:pointer;font-weight:700;padding:14px 16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--red);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details ol,details ul{margin:0;padding:0 16px 14px 36px}
+details li{margin-bottom:6px}
+.warn{margin:0 16px 14px;padding:8px 10px;border-left:4px solid var(--red);background:var(--bg);font-size:.92rem}
+input{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.contact{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.contact:last-child{border-bottom:0}
+.contact a{font-weight:700;color:var(--red)}
+.contact button{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.status{min-height:1.4em;color:var(--ok);font-size:.92rem;margin-top:8px}
+footer{margin:28px 0 12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Emergency Health Help</h1>
+  <p class="muted">Fast help when someone is sick or hurt.</p>
+
+  <div class="banner">Not breathing, unconscious, heavy bleeding, chest pain, or a seizure? Call now. Don’t scroll.</div>
+
+  <a class="call" id="mainCall" href="tel:0777423646">📞 Call 0777423646</a>
+  <div class="row">
+    <a class="btn" id="altCall" href="tel:112">Call 112</a>
+    <a class="btn" href="#" id="hospBtn">🏥 Nearest hospital</a>
+  </div>
+  <a class="btn wa" id="waBtn" href="https://wa.me/256777423646?text=Emergency%3A%20I%20need%20medical%20help." target="_blank" rel="noopener">💬 WhatsApp 0777423646</a>
+  <p class="muted" style="margin-top:8px">Check these numbers are correct for your area, and change them in “My contacts” below.</p>
+
+  <h2>Send my location</h2>
+  <div class="card">
+    <p>Creates a message with a map link so family or responders can find you.</p>
+    <button class="btn solid" id="shareBtn" style="width:100%">📍 Share my location</button>
+    <div class="status" id="shareStatus" role="status"></div>
+  </div>
+
+  <h2>First aid while you wait</h2>
+
+  <details class="card"><summary>Not breathing / no pulse (CPR)</summary>
+    <ol>
+      <li>Call for help first, or have someone else call.</li>
+      <li>Lay the person on their back on a firm surface.</li>
+      <li>Push hard and fast in the centre of the chest, about 100–120 pushes a minute, 5–6 cm deep.</li>
+      <li>Let the chest rise fully between pushes.</li>
+      <li>Keep going until help arrives or the person starts breathing.</li>
+    </ol>
+  </details>
+
+  <details class="card"><summary>Severe bleeding</summary>
+    <ol>
+      <li>Press firmly on the wound with a clean cloth or clothing.</li>
+      <li>Don’t remove soaked cloth. Add more on top and keep pressing.</li>
+      <li>Raise the injured limb if you can, and lay the person down.</li>
+      <li>Only for life-threatening limb bleeding that won’t stop: tie a wide band tightly above the wound.</li>
+    </ol>
+  </details>
+
+  <details class="card"><summary>Choking (adult or child)</summary>
+    <ol>
+      <li>If they can cough, let them keep coughing.</li>
+      <li>If they can’t breathe or speak: give 5 firm back blows between the shoulder blades.</li>
+      <li>Then 5 abdominal thrusts (inward and upward above the navel). Repeat both.</li>
+      <li>If they collapse, start CPR and call for help.</li>
+    </ol>
+    <div class="warn">For babies under 1 year: use back blows and chest thrusts only, not abdominal thrusts.</div>
+  </details>
+
+  <details class="card"><summary>Burns</summary>
+    <ol>
+      <li>Cool the burn under clean running water for 20 minutes.</li>
+      <li>Remove rings, watches and loose clothing near it, unless stuck to the skin.</li>
+      <li>Cover loosely with a clean, non-fluffy cloth or cling film.</li>
+    </ol>
+    <div class="warn">Don’t use ice, butter, oil or toothpaste. Go to a hospital for large, deep, face, hand or child burns.</div>
+  </details>
+
+  <details class="card"><summary>Seizure / convulsions</summary>
+    <ol>
+      <li>Note the time. Move hard objects away and cushion the head.</li>
+      <li>Don’t hold them down and don’t put anything in their mouth.</li>
+      <li>When it stops, roll them onto their side and stay with them.</li>
+    </ol>
+    <div class="warn">Call for help if it lasts over 5 minutes, repeats, or it’s their first seizure. Children with a high fever and convulsions need urgent care.</div>
+  </details>
+
+  <details class="card"><summary>Chest pain or suspected heart attack</summary>
+    <ol>
+      <li>Call for help immediately. Sit the person down and keep them calm.</li>
+      <li>Loosen tight clothing.</li>
+      <li>If they aren’t allergic and are conscious, they may chew one adult aspirin (300 mg).</li>
+      <li>Be ready to start CPR if they collapse.</li>
+    </ol>
+  </details>
+
+  <details class="card"><summary>Stroke signs (face, arm, speech)</summary>
+    <ul>
+      <li>Face drooping on one side</li>
+      <li>Weak or numb arm or leg</li>
+      <li>Slurred or confused speech</li>
+      <li>Sudden severe headache or loss of vision</li>
+    </ul>
+    <div class="warn">Any of these means go to a hospital now. Note the time symptoms started. Give no food or drink.</div>
+  </details>
+
+  <details class="card"><summary>Snakebite</summary>
+    <ol>
+      <li>Keep the person calm and as still as possible.</li>
+      <li>Keep the bitten limb still, at or just below heart level.</li>
+      <li>Remove rings and tight items before swelling starts.</li>
+      <li>Get to a hospital quickly, ideally by transport, not walking.</li>
+    </ol>
+    <div class="warn">Don’t cut, suck, or tie a tight band on the bite.</div>
+  </details>
+
+  <details class="card"><summary>Poisoning or swallowed chemicals</summary>
+    <ol>
+      <li>Call for help and keep the container or substance to show medics.</li>
+      <li>Don’t make the person vomit.</li>
+      <li>If it’s on the skin or eyes, rinse with clean water for 15 minutes.</li>
+    </ol>
+  </details>
+
+  <h2>My contacts</h2>
+  <div class="card">
+    <div id="contacts"></div>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <input id="cName" placeholder="Name (e.g. Mum, Dr. Okello, clinic)">
+      <input id="cPhone" placeholder="Phone number" inputmode="tel">
+      <button class="btn solid" id="addBtn">Add contact</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Main emergency number</p>
+    <input id="numInput" inputmode="tel" value="0777423646">
+    <p class="muted" style="margin-top:6px">Saved on this device only.</p>
+  </div>
+
+  <footer class="muted">
+    This site gives general first aid information and is not a substitute for professional medical care. In an emergency, always call for help first.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var store = {
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  var contacts = store.get('hc_contacts',[]);
+  var mainNum = store.get('hc_main','0777423646');
+
+  function clean(n){return String(n).replace(/[^\d+]/g,'')}
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+  function applyMain(){
+    $('numInput').value = mainNum;
+    $('mainCall').href = 'tel:' + clean(mainNum);
+    $('mainCall').textContent = '📞 Call ' + mainNum;
+    var d = clean(mainNum).replace(/^\+/, ''); if (d.charAt(0) === '0') d = '256' + d.slice(1);
+    $('waBtn').href = 'https://wa.me/' + d + '?text=' + encodeURIComponent('Emergency: I need medical help.');
+    $('waBtn').textContent = '💬 WhatsApp ' + mainNum;
+  }
+  function renderContacts(){
+    var el = $('contacts');
+    if(!contacts.length){el.innerHTML='<p class="muted">No contacts yet. Add family, a doctor or a nearby clinic.</p>';return}
+    el.innerHTML = contacts.map(function(c,i){
+      return '<div class="contact"><div><strong>'+esc(c.name)+'</strong><br><a href="tel:'+esc(clean(c.phone))+'">'+esc(c.phone)+'</a></div><button aria-label="Remove" data-i="'+i+'">✕</button></div>';
+    }).join('');
+  }
+  $('contacts').addEventListener('click',function(e){
+    var i = e.target.getAttribute && e.target.getAttribute('data-i');
+    if(i!==null && i!==undefined){contacts.splice(+i,1);store.set('hc_contacts',contacts);renderContacts()}
+  });
+  $('addBtn').addEventListener('click',function(){
+    var n=$('cName').value.trim(), p=$('cPhone').value.trim();
+    if(!n||!clean(p)) return;
+    contacts.push({name:n,phone:p});store.set('hc_contacts',contacts);
+    $('cName').value='';$('cPhone').value='';renderContacts();
+  });
+  $('numInput').addEventListener('change',function(){
+    var v=$('numInput').value.trim();
+    if(clean(v)){mainNum=v;store.set('hc_main',mainNum);applyMain()}
+  });
+
+  function getPos(cb,fail){
+    if(!navigator.geolocation){fail();return}
+    try{navigator.geolocation.getCurrentPosition(function(p){cb(p.coords.latitude,p.coords.longitude)},fail,{enableHighAccuracy:true,timeout:10000})}catch(e){fail()}
+  }
+  var hospBase='https://www.google.com/maps/search/hospital+near+me';
+  $('hospBtn').href=hospBase;$('hospBtn').target='_blank';$('hospBtn').rel='noopener';
+  $('hospBtn').addEventListener('click',function(e){
+    e.preventDefault();
+    getPos(function(la,lo){window.open('https://www.google.com/maps/search/hospital/@'+la+','+lo+',14z','_blank','noopener')},
+           function(){window.open(hospBase,'_blank','noopener')});
+  });
+
+  $('shareBtn').addEventListener('click',function(){
+    var s=$('shareStatus');s.textContent='Getting your location…';
+    getPos(function(la,lo){
+      var msg='EMERGENCY: I need medical help. My location: https://www.google.com/maps?q='+la.toFixed(6)+','+lo.toFixed(6);
+      if(navigator.share){navigator.share({text:msg}).then(function(){s.textContent='Shared.'}).catch(function(){s.textContent=''});return}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){s.textContent='Message copied. Paste it into WhatsApp or SMS.'},function(){s.textContent=msg})}
+      else{s.textContent=msg}
+    },function(){s.style.color='var(--red)';s.textContent='Couldn’t get your location. Allow location access, or tell responders the nearest landmark.'});
+  });
+
+  applyMain();renderContacts();
+})();
+</script>
+</body>
+</html>
